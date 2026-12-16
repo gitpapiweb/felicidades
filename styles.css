@@ -1,0 +1,549 @@
+:root {
+  --bg-night: #0a0e17;
+  --bg-night-deep: #05070d;
+  --gold-bright: #ffd700;
+  --gold-warm: #ffaa00;
+  --gold-soft: #ffe885;
+  --text-primary: #f8f6f0;
+  --text-muted: rgba(248, 246, 240, 0.72);
+  --font-display: 'Great Vibes', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-night);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   Fondo nocturno y estrellas sutiles
+   ========================================================= */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(28, 42, 78, 0.42) 0%, transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(255, 170, 0, 0.08) 0%, transparent 55%),
+    linear-gradient(180deg, #070a12 0%, var(--bg-night) 48%, var(--bg-night-deep) 100%);
+}
+
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 760px);
+  height: min(60vh, 460px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 200, 60, 0.09) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  opacity: 0.45;
+}
+
+.stars-sm {
+  background-image:
+    radial-gradient(1px 1px at 18px 26px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 94px 62px, rgba(255, 232, 133, 0.65), transparent),
+    radial-gradient(1px 1px at 165px 118px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 220px 38px, rgba(255, 255, 255, 0.65), transparent);
+  background-size: 260px 180px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+.stars-md {
+  background-image:
+    radial-gradient(1.5px 1.5px at 52px 84px, rgba(255, 215, 0, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 195px 150px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 290px 44px, rgba(255, 255, 255, 0.45), transparent);
+  background-size: 340px 220px;
+  animation: twinkle 8.5s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.28; }
+  100% { opacity: 0.62; }
+}
+
+/* =========================================================
+   Canvas de fuegos artificiales y confeti
+   ========================================================= */
+#celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Pantalla de bienvenida (Intro)
+   ========================================================= */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, rgba(20, 29, 52, 0.85) 0%, rgba(10, 14, 23, 0.96) 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
+}
+
+.intro-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-card {
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.24);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 50px rgba(255, 170, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-eyebrow {
+  font-size: clamp(0.76rem, 2vw, 0.9rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.intro-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 5vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #fff6cf 0%, var(--gold-bright) 48%, var(--gold-warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 32px rgba(255, 215, 0, 0.18);
+}
+
+.intro-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  max-width: 200px;
+}
+
+.intro-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.6), transparent);
+}
+
+.sparkle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 12px var(--gold-bright);
+}
+
+.intro-hint {
+  font-size: clamp(0.84rem, 2.2vw, 0.95rem);
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.btn-start {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 34px;
+  border: 1px solid rgba(255, 232, 133, 0.75);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffb700 50%, #ff9900 100%);
+  color: #161103;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.5vw, 1.06rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 10px 32px rgba(255, 170, 0, 0.35),
+    0 0 24px rgba(255, 215, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 38px rgba(255, 170, 0, 0.5),
+    0 0 34px rgba(255, 215, 0, 0.42);
+}
+
+.btn-start:active {
+  transform: scale(0.98);
+}
+
+.btn-start-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: shimmer 3.2s infinite;
+}
+
+.btn-start-icon,
+.btn-start-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(130%); }
+}
+
+/* =========================================================
+   Escenario principal de celebración
+   ========================================================= */
+.celebration-stage {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.5vh, 36px) clamp(16px, 4vw, 32px) clamp(28px, 5vh, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 26px);
+  transition: opacity 0.9s ease;
+}
+
+.celebration-stage.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Encabezado minimalista */
+.hero-header {
+  text-align: center;
+  animation: fadeDown 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.main-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #fffbe6 0%, var(--gold-bright) 48%, var(--gold-warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 200, 40, 0.32));
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% {
+    filter: drop-shadow(0 0 14px rgba(255, 200, 40, 0.25));
+  }
+  100% {
+    filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.5));
+  }
+}
+
+.dedication-line {
+  margin-top: 4px;
+  font-size: clamp(0.85rem, 2.2vw, 1.02rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.gold-names {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+/* =========================================================
+   Reproductor protagonista con marco dorado glow
+   ========================================================= */
+.video-section {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  justify-content: center;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(14px, 2.4vw, 22px);
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.72), rgba(255, 170, 0, 0.22), rgba(255, 232, 133, 0.65));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 38px rgba(255, 185, 0, 0.22),
+    0 0 90px rgba(255, 170, 0, 0.1);
+  transition: box-shadow 0.8s ease, transform 0.8s ease;
+}
+
+.video-frame.is-finale {
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.8),
+    0 0 55px rgba(255, 215, 0, 0.42),
+    0 0 120px rgba(255, 170, 0, 0.22);
+}
+
+.drone-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(clamp(14px, 2.4vw, 22px) - 2px);
+  background-color: #05070d;
+}
+
+/* Botón discreto de silencio/sonido */
+.mute-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(10, 14, 23, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mute-btn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+  border-color: var(--gold-bright);
+}
+
+/* =========================================================
+   Mensaje de cierre y botones
+   ========================================================= */
+.closing-section {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.closing-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.closing-message {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 3vw, 1.52rem);
+  line-height: 1.45;
+  color: var(--text-primary);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+.closing-signature {
+  margin-top: 10px;
+  font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.closing-signature span {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+.tap-hint {
+  margin-top: 10px;
+  font-size: clamp(0.75rem, 2vw, 0.84rem);
+  color: var(--gold-soft);
+  opacity: 0.78;
+  letter-spacing: 0.02em;
+}
+
+.closing-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-secondary,
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-gold-outline {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  color: var(--gold-bright);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(255, 170, 0, 0.16);
+}
+
+.btn-gold-outline:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 26px rgba(255, 215, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active,
+.btn-gold-outline:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   Animaciones de entrada
+   ========================================================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   Ajustes móviles
+   ========================================================= */
+@media (max-width: 600px) {
+  .celebration-stage {
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 14px 28px;
+  }
+
+  .mute-btn {
+    width: 34px;
+    height: 34px;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .closing-actions {
+    width: 100%;
+  }
+
+  .btn-secondary,
+  .btn-gold-outline {
+    flex: 1 1 150px;
+    max-width: 220px;
+    padding: 12px 16px;
+  }
+}

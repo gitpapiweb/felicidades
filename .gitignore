@@ -1,0 +1,11 @@
+# Archivos fuente originales (el sitio usa fireworks-web.mp4 y poster.jpg)
+h0.jpg
+h1.png
+h2.png
+h3.png
+fireworks.mp4
+
+# Archivos temporales y del sistema
+_site/
+.DS_Store
+Thumbs.db
